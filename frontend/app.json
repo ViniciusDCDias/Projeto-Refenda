@@ -6,7 +6,7 @@
     "name": "REFENDA",
     "slug": "refenda",
     "splash": {
-      "image": "./src/assets/logo.png",
+      "image": "src/assets/logo.png",
       "resizeMode": "contain",
       "backgroundColor": "#000"
     },

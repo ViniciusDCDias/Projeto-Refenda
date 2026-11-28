@@ -11,7 +11,7 @@ import {
 import { AuthContext } from '../../context/AuthContext';
 
 export default function CriarCardapio({ navigation, route }) {
-    const { token } = useContext(AuthContext);
+    const { token, ipmaquina } = useContext(AuthContext);
     const { dia, data } = route.params;
     const [descricao, setDescricao] = useState('');
     async function criarCardapio() {
@@ -21,7 +21,7 @@ export default function CriarCardapio({ navigation, route }) {
         }
         try {
             const response = await fetch(
-                'http://192.168.0.242:3000/cardapio/',
+                `http://${ipmaquina}:3000/cardapio/`,
                 {
                     method: 'POST',
 

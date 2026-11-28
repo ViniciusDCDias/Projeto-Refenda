@@ -7,7 +7,7 @@ import * as SplashScreen from 'expo-splash-screen';
 
 
 export default function CreateUser({navigation}){
-    const {token} = useContext(AuthContext)
+    const {token,ipmaquina} = useContext(AuthContext)
     let [fontsLoaded] = useFonts({
         ZenDots_400Regular,
         Inter_400Regular,
@@ -32,7 +32,7 @@ export default function CreateUser({navigation}){
             if (senha == ''){
                 setRA("Etec@195")
             }
-            const response = await fetch("http://192.168.0.242:3000/users", {
+            const response = await fetch(`http://${ipmaquina}:3000/users`, {
                 method:"POST",
                 headers:{
                     'Content-Type': 'application/json',

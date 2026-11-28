@@ -11,7 +11,7 @@ import {
 import { AuthContext } from '../../context/AuthContext';
 
 export default function GerirRefeicoes({ navigation }) {
-    const { token } = useContext(AuthContext);
+    const { token, ipmaquina } = useContext(AuthContext);
     const [refeicoes, setRefeicoes] = useState([]);
 
     const diasSemana = [
@@ -25,7 +25,7 @@ export default function GerirRefeicoes({ navigation }) {
     async function getRefeicoes() {
         try {
             const response = await fetch(
-                'http://192.168.0.242:3000/cardapio/semana',
+                `http://${ipmaquina}:3000/cardapio/semana`,
                 {
                     method: 'GET',
                     headers: {
@@ -106,7 +106,7 @@ export default function GerirRefeicoes({ navigation }) {
                                     const data = new Date(
                                         hoje.getFullYear(),
                                         hoje.getMonth(),
-                                        hoje.getDate() + diferenca + index + 1
+                                        hoje.getDate() + diferenca + index
                                     )
 
                                     const dataFormatada = new Date(Date.UTC(

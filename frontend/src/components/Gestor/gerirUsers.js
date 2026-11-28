@@ -14,7 +14,7 @@ import { AuthContext } from "../../context/AuthContext";
 import * as SplashScreen from 'expo-splash-screen';
 
 export default function GerirUsers({ navigation }) {
-  const { token } = useContext(AuthContext);
+  const { token , ipmaquina } = useContext(AuthContext);
   const [usuarios, setUsuarios] = useState([]);
   let [fontsLoaded] = useFonts({
       ZenDots_400Regular,
@@ -28,7 +28,7 @@ export default function GerirUsers({ navigation }) {
   }, [fontsLoaded]);
   async function getUsers() {
     try {
-      const response = await fetch("http://192.168.0.242:3000/users", {
+      const response = await fetch(`http://${ipmaquina}:3000/users`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -54,7 +54,7 @@ export default function GerirUsers({ navigation }) {
   }, []);
   async function deleteUser(email) {
     try {
-      const response = await fetch(`192.168.0.242:3000/users/${email}`,
+      const response = await fetch(`http://${ipmaquina}:3000/users/${email}`,
         {
           method: "DELETE",
           headers: {
@@ -85,7 +85,7 @@ export default function GerirUsers({ navigation }) {
 
   async function redefinePassword(email){
     try{
-      const response = await fetch(`http://192.168.0.242:3000/users/${email}`,
+      const response = await fetch(`http://${ipmaquina}:3000/users/${email}`,
       {
         method:"PUT",
         headers: {

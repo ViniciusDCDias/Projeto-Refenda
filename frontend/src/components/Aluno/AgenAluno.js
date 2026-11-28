@@ -10,12 +10,9 @@ import {
 
 import { AuthContext } from '../../context/AuthContext';
 
-const API_URL = 'http://192.168.0.242:3000';
-
 export default function AgenAluno({ navigation }) {
 
-  const { usuario, token } = useContext(AuthContext);
-
+  const { token, ipmaquina } = useContext(AuthContext);
   const [ref, setRef] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [agendando, setAgendando] = useState(false);
@@ -23,7 +20,7 @@ export default function AgenAluno({ navigation }) {
   // BUSCAR REFEIÇÃO DO DIA
   async function getRef() {
     try {
-      const response = await fetch(`${API_URL}/cardapio/hoje`, {
+      const response = await fetch(`http://${ipmaquina}:3000/cardapio/hoje`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -58,7 +55,7 @@ export default function AgenAluno({ navigation }) {
     try {
       setAgendando(true);
 
-      const response = await fetch(`${API_URL}/agendamentos`, {
+      const response = await fetch(`http://${ipmaquina}/agendamentos`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

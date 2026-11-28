@@ -11,7 +11,7 @@ import { AuthContext } from '../../context/AuthContext';
 
 export default function CalenAluno({ navigation }) {
 
-  const { token } = useContext(AuthContext);
+  const { token,ipmaquina } = useContext(AuthContext);
 
   const [refeicoes, setRefeicoes] = useState([]);
 
@@ -34,7 +34,7 @@ export default function CalenAluno({ navigation }) {
     try {
 
       const response = await fetch(
-        "http://192.168.0.242:3000/cardapio/semana",
+        `http://${ipmaquina}:3000/cardapio/semana`,
         {
           method: "GET",
           headers: {

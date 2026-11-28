@@ -18,12 +18,12 @@ export default function RedefinirSenha({ navigation }) {
   const [novaSenha, setNovaSenha] = useState('');
   const [confirma, setConfirma] = useState('');
   const [mostrarSenha, setMostrarSenha] = useState(false);
-  const {usuario, token} = useContext(AuthContext)
+  const {usuario, token, ipmaquina} = useContext(AuthContext)
   const email = usuario.email
   const tipo = usuario.tipo
   async function redefineSenha(){
     try{
-        const response = await fetch(`http://192.168.0.242:3000/users/${email}`,{
+        const response = await fetch(`http://${ipmaquina}:3000/users/${email}`,{
             method:'PUT',
             headers:{
                 'Content-Type': 'application/json',

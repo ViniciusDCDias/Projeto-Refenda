@@ -12,7 +12,7 @@ import { AuthContext } from '../../context/AuthContext';
 
 export default function EditarCardapio({ navigation, route }) {
 
-    const { token } = useContext(AuthContext);
+    const { token, ipmaquina } = useContext(AuthContext);
 
     const { refeicao, dataH, dia} = route.params;
     const [cardapio, setCardapio] = useState(
@@ -24,7 +24,7 @@ export default function EditarCardapio({ navigation, route }) {
         try {
 
             const response = await fetch(
-                `http://192.168.0.242:3000/cardapio/${dataH}`,
+                `http://${ipmaquina}:3000/cardapio/${dataH}`,
                 {
                     method: 'PUT',
 
@@ -42,6 +42,7 @@ export default function EditarCardapio({ navigation, route }) {
             const data = await response.json();
 
             if (!response.ok) {
+                console.log(dataH)
                 Alert.alert(
                     'Erro',
                     data.message || 'Não foi possível editar o cardápio.'

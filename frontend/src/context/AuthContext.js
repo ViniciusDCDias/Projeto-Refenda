@@ -4,7 +4,7 @@ export const AuthContext = createContext()
 export function AuthProvider({ children }){
     const [token,useToken] = useState(null)
     const [usuario,useUsuario] = useState(null)
-
+    const [ipmaquina,setIpMaquina] = useState("192.168.0.254")
     function login(token,user){
         useToken(token)
         useUsuario(user)
@@ -19,7 +19,8 @@ export function AuthProvider({ children }){
                 token,
                 usuario,
                 login,
-                logout
+                logout,
+                ipmaquina
             }}
         >
             {children}

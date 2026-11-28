@@ -11,18 +11,16 @@ import {
 
 import { AuthContext } from '../../context/AuthContext';
 
-const API_URL = 'http://192.168.0.242:3000';
-
 export default function HistAluno({ navigation }) {
 
-  const { token } = useContext(AuthContext);
+  const { token, ipmaquina } = useContext(AuthContext);
 
   const [historico, setHistorico] = useState([]);
   const [carregando, setCarregando] = useState(true);
 
   async function buscarHistorico() {
     try {
-      const response = await fetch(`${API_URL}/relatorio/mes/user`, {
+      const response = await fetch(`http://${ipmaquina}:3000/agendamentos/relatorio/mes/user`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',

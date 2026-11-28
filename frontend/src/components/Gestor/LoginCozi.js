@@ -8,7 +8,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 
 export default function LoginCozi({navigation}){
 
-  const {login} = useContext(AuthContext)
+  const {login, ipmaquina} = useContext(AuthContext)
 
   let [fontsLoaded] = useFonts({
     ZenDots_400Regular,
@@ -27,7 +27,7 @@ export default function LoginCozi({navigation}){
   const autenticacao = async () => {
     setCarregando(true)
       try {
-        const response = await fetch("http://192.168.0.242:3000/auth/login", {
+        const response = await fetch(`http://${ipmaquina}:3000/auth/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json"

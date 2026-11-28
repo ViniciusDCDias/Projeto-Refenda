@@ -21,6 +21,7 @@ import ConsultarAgendamentos from './src/components/Gestor/consultaAgendamentos'
 import DadosConsumo from './src/components/Gestor/consumoMensal';
 import EditarCardapio from './src/components/Gestor/EditarRefeicao';
 import CriarCardapio from './src/components/Gestor/CriarRefeicao';
+import RegistroConsumo from './src/components/Gestor/registroConsumo';
 
 import HomeFunc from './src/components/Funcionario/HomeFunc';
 import LoginFunc from './src/components/Funcionario/LoginFunc';
@@ -183,6 +184,11 @@ export default function App() {
             name='RedefinirSenha'
             component={RedefinirSenha}
             options={{title:"Redefinição de Senha"}}
+          />
+          <Stack.Screen
+              name="RegistroConsumo"
+              component={RegistroConsumo}
+              options={{title:"Registro de Consumo do dia"}}
           />
         </Stack.Navigator>
 

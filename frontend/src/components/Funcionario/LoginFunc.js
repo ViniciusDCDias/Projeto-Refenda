@@ -23,6 +23,7 @@ export default function LoginFunc({navigation}){
   const [senha,setSenha] = useState('')
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [carregando, setCarregando] = useState(false)
+  const {ipmaquina} = useContext(AuthContext)
   const autenticacao = async () => {
     setCarregando(true)
       try {

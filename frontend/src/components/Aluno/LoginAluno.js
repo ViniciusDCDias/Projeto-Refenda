@@ -22,10 +22,11 @@ export default function LoginAluno({navigation}) {
   const [senha, setSenha] = useState("");
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [carregando,setCarregando] = useState(false)
+  const {ipmaquina} = useContext(AuthContext)
   const validacao = async () => {
     setCarregando(true)
     try {
-      const response = await fetch("http://192.168.0.242:3000/auth/login", {
+      const response = await fetch(`http://${ipmaquina}:3000/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
