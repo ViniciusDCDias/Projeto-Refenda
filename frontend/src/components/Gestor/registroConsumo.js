@@ -65,7 +65,14 @@ export default function RegistroConsumo({ navigation }) {
                 }
             );
 
-            const data = await response.json();
+            const resposta = await response.text();
+
+            console.log("URL:", response.url);
+            console.log("Status:", response.status);
+            console.log("Content-Type:", response.headers.get("content-type"));
+            console.log("Resposta:", resposta);
+
+            const data = JSON.parse(resposta);
 
             if (!response.ok) {
                 Alert.alert(

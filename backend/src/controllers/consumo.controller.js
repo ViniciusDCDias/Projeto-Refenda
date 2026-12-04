@@ -1,4 +1,4 @@
-import prisma from "../lib/prisma";
+import prisma from "../lib/prisma.js";
 
 function hojeSemHorario(timeZone = "America/Sao_Paulo") {
   const partes = new Intl.DateTimeFormat("en-US", {
@@ -16,10 +16,11 @@ function hojeSemHorario(timeZone = "America/Sao_Paulo") {
 }
 
 export async function regConsumo(req,res){
+    console.log("Requisição recebida")
     try{
         const tiposPerm = ["GESTOR"]
         if(!tiposPerm.includes(req.user.tipo)){
-            return res.status(403).json({message:"Acesso não autorizado..."})
+            return res.status(403).json({ message:"Acesso não autorizado..." })
         }
         const data = hojeSemHorario()
         const ref = await prisma.cardapios.findUnique({
@@ -31,9 +32,7 @@ export async function regConsumo(req,res){
             }
         })
         if (!ref) {
-            return res.status(404).json({
-                message: "Não existe cardápio cadastrado para hoje"
-            })
+            return res.status(404).json({ message: "Não existe cardápio cadastrado para hoje" })
         }
         const {fabricados,sobras} = req.body
         await prisma.consumo.create({
@@ -43,10 +42,10 @@ export async function regConsumo(req,res){
                 id_ref:ref.id_ref
             }
         })
-        return res.status(200).json({message:"Consumo registrado com sucesso"})
+        return res.status(200).json({ message:"Consumo registrado com sucesso" })
     }catch(error){
         console.log(error)
-        return res.status(500).json({message:"Erro Interno no Servidor"})
+        return res.status(500).json({ message:"Erro Interno no Servidor" })
     }
 }
 
@@ -81,16 +80,22 @@ export async function listConsumo(req,res){
                 id_ref:true
             }
         }) 
-        let consumos = []
-        for (let i = 0; i < refs.length; i++) {
-            const cons = await prisma.consumo.findFirst({
-                where:{
-                    id_ref:refs[i].id_ref
+        let ids_ref = refs.map(ref => ref.id_ref)
+        const consumoTotal = await prisma.consumo.aggregate({
+            where:{
+                id_ref:{
+                    in: ids_ref
                 }
-            })
-            consumos.push(cons)
+            },
+            _sum:{
+                fabricados: true,
+                sobras:true
+            }
+        })
+        if(consumoTotal._sum.fabricados == null || consumoTotal._sum.sobras == null){
+            return res.status(200).json({message:"Não há cadastro de consumo neste mês"})
         }
-        return res.status(200).json(consumos)
+        return res.status(200).json({consumoTotal:consumoTotal,totalRefs:refs.length})
     }catch(error){
         console.log(error)
         return res.status(500).json({message:"Erro Interno no Servidor"})

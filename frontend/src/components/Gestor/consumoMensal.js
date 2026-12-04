@@ -1,7 +1,37 @@
-import react from 'react';
+import react,{useContext, useState} from 'react';
 import { Text, View, StyleSheet} from 'react-native';
+import { AuthContext } from '../../context/AuthContext';
 
 export default function DadosConsumo ({navigation}){
+    const { ipmaquina, token } = useContext(AuthContext)
+    const {consumo,setConsumo} = useState({})
+    const { quantiaRefs, setQuantia} = useState()
+    async function listConsumo() {
+        try{
+            const response = await fetch(`http://${ipmaquina}:3000/consumo`,{
+                method:"GET",
+                headers:{
+                    'Content-Type': 'application/json',
+                    authorization: `Bearer ${token}`,
+                }
+            })
+            const data = response.json()
+            if(!response.ok){
+                Alert.alert("Erro",data.message || "Não foi possivel pegar dados de consumo")
+                return 
+            }
+            Alert.alert(
+                'Sucesso',
+                data.message || "DADOS PEGOS COM SUCESSO"
+            );
+            setConsumo(data.consumoTotal._sum)
+            setQuantia(data.totalRefs)
+            return            
+        }catch(error){
+            console.log(error)
+            Alert.alert('Erro',"Erro para conectar com o servidor")
+        }
+    }
     return(
         <View style = {styles.tela}>
             <View style = {styles.card1}>
@@ -10,9 +40,9 @@ export default function DadosConsumo ({navigation}){
             
             <View style = {styles.card2}>
                     <Text style = {styles.texto}>
-                        De X refeições agendadas nos ultimos 30 dias,
-                        cerca de Y refeições não foram consumidas, ou seja, 
-                        houve desperdicio de Nkg de comida nos ultimos 30 dias
+                        De {quantiaRefs} refeições agendadas nos ultimos 30 dias,
+                        cerca de {consumo.sobras / 0.7} refeições não foram consumidas, ou seja, 
+                        houve desperdicio de {consumo.sobras}kg de comida nos ultimos 30 dias
                     </Text>
                 </View>
 

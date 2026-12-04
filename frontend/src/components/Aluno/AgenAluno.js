@@ -55,7 +55,7 @@ export default function AgenAluno({ navigation }) {
     try {
       setAgendando(true);
 
-      const response = await fetch(`http://${ipmaquina}/agendamentos`, {
+      const response = await fetch(`http://${ipmaquina}:3000/agendamentos`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
